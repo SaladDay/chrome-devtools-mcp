@@ -361,6 +361,35 @@ args = ["chrome-devtools-mcp@latest"]
 </details>
 
 <details>
+  <summary>MiniMax Code</summary>
+
+Follow the <a href="https://code.minimax.io/docs/code/agents/mcp">MiniMax Code MCP guide</a> and add the Chrome DevTools MCP server to `mcp.json` in the MiniMax Code data directory (`~/.minimax/mcp.json`, or `$MINIMAX_DATA_DIR/mcp.json` when `MINIMAX_DATA_DIR` is set):
+
+```json
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@latest"]
+    }
+  }
+}
+```
+
+**Install as a Plugin (MCP + Skills)**
+
+MiniMax Code loads local plugins from `<data dir>/plugins/` and reads this repository's root `plugin.json` (Agent Plugins format), so the MCP server and skills can be installed together:
+
+```bash
+git clone --depth 1 https://github.com/ChromeDevTools/chrome-devtools-mcp ~/.minimax/plugins/chrome-devtools-mcp
+```
+
+Run `mcode plugin list --marketplace local` to confirm that `chrome-devtools-mcp@local` is enabled.
+
+</details>
+
+<details>
   <summary>OpenCode</summary>
 
 Add the following configuration to your `opencode.json` file. If you don't have one, create it at `~/.config/opencode/opencode.json` (<a href="https://opencode.ai/docs/mcp-servers">guide</a>):
